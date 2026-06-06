@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حضور">
+<link rel="manifest" href="manifest.json">
+<title>نظام الحضور والغياب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <rect width="56" height="56" rx="16" fill="#E8FF47"/>
+        <path d="M14 28C14 20.268 20.268 14 28 14V14C35.732 14 42 20.268 42 28V28C42 35.732 35.732 42 28 42V42C20.268 42 14 35.732 14 28V28Z" fill="#0a0a0a"/>
+        <rect x="22" y="22" width="5" height="5" fill="#E8FF47"/>
+        <rect x="29" y="22" width="5" height="5" fill="#E8FF47"/>
+        <rect x="22" y="29" width="5" height="5" fill="#E8FF47"/>
+        <rect x="29" y="29" width="5" height="5" fill="#0a0a0a"/>
+        <rect x="31" y="31" width="3" height="3" fill="#E8FF47"/>
+      </svg>
+    </div>
+    <div class="splash-title">حضور</div>
+    <div class="splash-sub">نظام الحضور والغياب</div>
+  </div>
+</div>
+
+<!-- PIN LOGIN -->
+<div id="page-login" class="page hidden">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <svg width="44" height="44" viewBox="0 0 56 56" fill="none">
+        <rect width="56" height="56" rx="16" fill="#E8FF47"/>
+        <path d="M14 28C14 20.268 20.268 14 28 14C35.732 14 42 20.268 42 28C42 35.732 35.732 42 28 42C20.268 42 14 35.732 14 28Z" fill="#0a0a0a"/>
+        <rect x="22" y="22" width="5" height="5" fill="#E8FF47"/>
+        <rect x="29" y="22" width="5" height="5" fill="#E8FF47"/>
+        <rect x="22" y="29" width="5" height="5" fill="#E8FF47"/>
+        <rect x="29" y="29" width="5" height="5" fill="#0a0a0a"/>
+        <rect x="31" y="31" width="3" height="3" fill="#E8FF47"/>
+      </svg>
+      <span>حضور</span>
+    </div>
+    <h1>مرحباً بك</h1>
+    <p class="login-sub">أدخل رمز المدير للدخول</p>
+    <div class="pin-display" id="pin-display">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-btn" data-n="1">1</button>
+      <button class="pin-btn" data-n="2">2</button>
+      <button class="pin-btn" data-n="3">3</button>
+      <button class="pin-btn" data-n="4">4</button>
+      <button class="pin-btn" data-n="5">5</button>
+      <button class="pin-btn" data-n="6">6</button>
+      <button class="pin-btn" data-n="7">7</button>
+      <button class="pin-btn" data-n="8">8</button>
+      <button class="pin-btn" data-n="9">9</button>
+      <button class="pin-btn pin-clear" id="pin-clear">⌫</button>
+      <button class="pin-btn" data-n="0">0</button>
+      <button class="pin-btn pin-ok" id="pin-ok">✓</button>
+    </div>
+    <div class="login-hint">الرمز الافتراضي: <strong>1234</strong></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- HEADER -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg width="28" height="28" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="12" fill="#E8FF47"/>
+          <path d="M14 28C14 20.268 20.268 14 28 14C35.732 14 42 20.268 42 28C42 35.732 35.732 42 28 42C20.268 42 14 35.732 14 28Z" fill="#0a0a0a"/>
+          <rect x="22" y="22" width="5" height="5" fill="#E8FF47"/>
+          <rect x="29" y="22" width="5" height="5" fill="#E8FF47"/>
+          <rect x="22" y="29" width="5" height="5" fill="#E8FF47"/>
+          <rect x="31" y="31" width="3" height="3" fill="#E8FF47"/>
+        </svg>
+        <span class="header-title">حضور</span>
+      </div>
+      <div class="header-date" id="header-date"></div>
+      <button class="header-logout" id="btn-logout" title="خروج">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-view="scan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>مسح</span>
+    </button>
+    <button class="nav-btn" data-view="dashboard">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
+      <span>لوحة التحكم</span>
+    </button>
+    <button class="nav-btn" data-view="employees">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+      <span>الموظفون</span>
+    </button>
+    <button class="nav-btn" data-view="codes">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg>
+      <span>الأكواد</span>
+    </button>
+  </nav>
+
+  <!-- VIEWS -->
+  <main id="main-content">
+
+    <!-- SCAN VIEW -->
+    <div class="view active" id="view-scan">
+      <div class="view-inner">
+        <div class="scan-header">
+          <h2>مسح الحضور</h2>
+          <div class="live-clock" id="live-clock"></div>
+        </div>
+
+        <div class="scan-card" id="scan-card">
+          <div class="scan-zone" id="scan-zone">
+            <div class="scan-frame">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="scan-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <p class="scan-hint">اضغط لمسح كود الموظف</p>
+            <button class="scan-btn" id="btn-open-scanner">فتح الكاميرا</button>
+          </div>
+
+          <!-- Camera stream area -->
+          <div id="scanner-active" class="hidden">
+            <div id="reader"></div>
+            <button class="scan-cancel" id="btn-cancel-scan">إلغاء</button>
+          </div>
+
+          <!-- Manual entry -->
+          <div class="manual-entry">
+            <div class="manual-label">أو اختر الموظف يدوياً</div>
+            <select id="manual-emp-select">
+              <option value="">— اختر الموظف —</option>
+            </select>
+            <button class="manual-btn" id="btn-manual-checkin">تسجيل دخول يدوي</button>
+          </div>
+        </div>
+
+        <!-- Result popup -->
+        <div id="scan-result" class="scan-result hidden">
+          <div class="result-icon success-icon">✓</div>
+          <div class="result-name" id="result-name"></div>
+          <div class="result-action" id="result-action"></div>
+          <div class="result-time" id="result-time"></div>
+        </div>
+
+        <!-- Today log -->
+        <div class="today-section">
+          <div class="section-head">
+            <span>سجل اليوم</span>
+            <span class="log-count" id="log-count">0 تسجيل</span>
+          </div>
+          <div class="log-list" id="log-list">
+            <div class="empty-log">لا يوجد تسجيل اليوم بعد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view hidden" id="view-dashboard">
+      <div class="view-inner">
+        <h2>لوحة التحكم</h2>
+        <div class="dash-date" id="dash-date"></div>
+
+        <div class="stats-row" id="stats-row">
+          <div class="stat-card green">
+            <div class="stat-num" id="s-present">0</div>
+            <div class="stat-label">حاضر</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-num" id="s-absent">0</div>
+            <div class="stat-label">غائب</div>
+          </div>
+          <div class="stat-card gray">
+            <div class="stat-num" id="s-total">0</div>
+            <div class="stat-label">إجمالي</div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-inner" id="progress-bar"></div>
+        </div>
+        <div class="progress-label" id="progress-label">0% حضور اليوم</div>
+
+        <div class="section-head" style="margin-top:1.5rem">
+          <span>تفاصيل الحضور</span>
+          <button class="export-btn" id="btn-export">تصدير CSV</button>
+        </div>
+        <div class="emp-table" id="emp-table"></div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES VIEW -->
+    <div class="view hidden" id="view-employees">
+      <div class="view-inner">
+        <h2>إدارة الموظفين</h2>
+
+        <div class="add-card">
+          <div class="add-card-title">إضافة موظف جديد</div>
+          <input type="text" id="inp-name" placeholder="الاسم الكامل" maxlength="40">
+          <input type="text" id="inp-dept" placeholder="القسم / المسمى الوظيفي" maxlength="40">
+          <button class="add-emp-btn" id="btn-add-emp">إضافة</button>
+        </div>
+
+        <div class="section-head" style="margin-top:1.5rem">
+          <span>الموظفون (<span id="emp-count">0</span>)</span>
+          <input type="text" id="search-emp" placeholder="بحث..." class="search-inp">
+        </div>
+        <div id="emp-list-view"></div>
+      </div>
+    </div>
+
+    <!-- CODES VIEW -->
+    <div class="view hidden" id="view-codes">
+      <div class="view-inner">
+        <h2>أكواد QR</h2>
+        <p class="codes-hint">كل موظف له كود خاص — اطبعه مرة واحدة وأعطه للموظف</p>
+        <div class="codes-actions">
+          <button class="action-btn" id="btn-print-all">طباعة الكل</button>
+        </div>
+        <div class="codes-grid" id="codes-grid"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- PRINT AREA -->
+<div id="print-area" class="hidden"></div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
